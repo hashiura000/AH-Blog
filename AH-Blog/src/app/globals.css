@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #4f46e5;
+  --color-secondary: #8b5cf6;
+  --color-accent: #ec4899;
+}
+
+* {
+  @apply transition-colors duration-200;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-gradient-to-br from-gray-50 via-white to-blue-50 text-gray-900;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* グラデーション背景 */
+.gradient-bg {
+  @apply bg-gradient-to-br from-indigo-600 to-purple-600;
+}
+
+/* グラデーションテキスト */
+.gradient-text {
+  @apply bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent;
+}
+
+/* カード スタイル */
+.card {
+  @apply bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg transition-all;
+}
+
+/* テキスト省略 */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* フェードインアニメーション */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}

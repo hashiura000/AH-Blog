@@ -1,0 +1,56 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 記事コレクション
+    match /articles/{articleId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll(['title', 'content', 'createdAt', 'updatedAt', 'status'])
+                    && request.resource.data.title is string
+                    && request.resource.data.title.size() <= 200
+                    && request.resource.data.content is string
+                    && request.resource.data.content.size() <= 500000
+                    && request.resource.data.status in ['published', 'draft'];
+      allow update: if request.resource.data.title is string
+                    && request.resource.data.title.size() <= 200
+                    && request.resource.data.content is string
+                    && request.resource.data.content.size() <= 500000
+                    && request.resource.data.status in ['published', 'draft'];
+      allow delete: if true; // 物理削除を許可（Admin SDK移行で解消される問題）
+    }
+
+    // コメントコレクション
+    match /comments/{commentId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll(['articleId', 'name', 'content', 'createdAt', 'deleted'])
+                    && request.resource.data.articleId is string
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() <= 50
+                    && request.resource.data.content is string
+                    && request.resource.data.content.size() <= 2000
+                    && request.resource.data.deleted == false;
+      allow update: if request.resource.data.content is string
+                    && request.resource.data.content.size() <= 2000;
+      allow delete: if false; // 物理削除は禁止（論理削除のみ）
+    }
+
+    // ページビューコレクション
+    match /pageviews/{document=**} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll(['path', 'count', 'ips', 'uniqueIpCount', 'lastUpdated'])
+                    && request.resource.data.path is string
+                    && request.resource.data.path.size() <= 500
+                    && request.resource.data.count is number
+                    && request.resource.data.count >= 0;
+      allow update: if request.resource.data.count is number
+                    && request.resource.data.count >= 0;
+      allow delete: if false;
+    }
+
+    // その他のコレクションはアクセス不可
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
