@@ -7,6 +7,7 @@ import ArticleCard from "@/components/ArticleCard";
 import Icon from "@/components/Icon";
 import Pagination from "@/components/Pagination";
 import { fetchJson } from "@/lib/fetcher";
+import { SITE_DESCRIPTION } from "@/lib/site";
 import type { Article, ArticlesResponse } from "@/types";
 
 const REQUEST_TIMEOUT_MS = 10000;
@@ -66,7 +67,7 @@ export default function Home() {
         <h2 className="text-3xl sm:text-4xl font-bold text-gray-800 tracking-tight">
           最新の記事
         </h2>
-        <p className="mt-2 text-gray-500">様々な話題の記事を投稿します。</p>
+        <p className="mt-2 text-gray-500">{SITE_DESCRIPTION}</p>
       </div>
 
       {isLoading ? (

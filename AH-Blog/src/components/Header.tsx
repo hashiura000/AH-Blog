@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { fetchJson } from "@/lib/fetcher";
+import { SITE_NAME } from "@/lib/site";
 import type { PageViewData } from "@/types";
 import Icon from "./Icon";
 import LoginModal from "./LoginModal";
@@ -27,7 +28,7 @@ export default function Header() {
           <div className="flex items-center justify-between h-16 sm:h-20">
             <Link href="/" onClick={handleTitleClick} className="flex items-center">
               <h1 className="text-xl sm:text-2xl font-bold text-white cursor-pointer select-none tracking-tight">
-                橋浦純輝のブログ
+                {SITE_NAME}
               </h1>
             </Link>
 
